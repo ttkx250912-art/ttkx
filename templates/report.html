@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <div>
+        <h2>自动生成经营日报</h2>
+        <p>由总控 Agent 汇总多个子 Agent 的分析结果，适合作为项目运行截图或日志证明。</p>
+    </div>
+    <a class="button" href="{{ url_for('report_download') }}">下载 TXT 日报</a>
+</section>
+
+<pre class="report">{{ content }}</pre>
+{% endblock %}

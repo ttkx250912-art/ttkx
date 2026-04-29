@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>电竞馆 AI 智能运营助手</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+    <div>
+        <h1>电竞馆 AI 智能运营助手</h1>
+        <p>基于 Python + SQLite + 多 Agent 工作流的可运行演示项目</p>
+    </div>
+    <nav>
+        <a href="{{ url_for('index') }}">运营看板</a>
+        <a href="{{ url_for('ask') }}">询问 Agent</a>
+        <a href="{{ url_for('report') }}">经营日报</a>
+        <a href="{{ url_for('reset_data') }}">重置数据</a>
+    </nav>
+</header>
+
+<main class="container">
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash">
+                {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    <p>演示用途：用于展示 AI Agent 在电竞馆管理中的数据分析、异常提醒和运营建议能力。</p>
+</footer>
+</body>
+</html>

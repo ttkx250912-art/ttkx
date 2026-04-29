@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <div>
+        <h2>询问 AI Agent</h2>
+        <p>输入自然语言问题，系统会自动选择对应的子 Agent 分析数据库并给出结果。</p>
+    </div>
+</section>
+
+<form class="ask-form" method="post">
+    <input name="question" value="{{ question }}" placeholder="例如：今天哪些机器使用率比较高？哪些会员适合推送优惠活动？">
+    <button type="submit">开始分析</button>
+</form>
+
+<div class="examples">
+    <p>可以尝试输入：</p>
+    <span>今天营业情况怎么样</span>
+    <span>哪些会员适合推送优惠活动</span>
+    <span>有哪些设备需要维护</span>
+    <span>晚上高峰期应该怎么排班</span>
+</div>
+
+{% for result in results %}
+<section class="panel result">
+    <h3>{{ result.title }}</h3>
+    <p class="summary">{{ result.summary }}</p>
+    <div class="cols">
+        <div>
+            <h4>分析依据</h4>
+            <ul>
+                {% for detail in result.details %}<li>{{ detail }}</li>{% endfor %}
+            </ul>
+        </div>
+        <div>
+            <h4>Agent 建议</h4>
+            <ul>
+                {% for suggestion in result.suggestions %}<li>{{ suggestion }}</li>{% endfor %}
+            </ul>
+        </div>
+    </div>
+</section>
+{% endfor %}
+{% endblock %}
